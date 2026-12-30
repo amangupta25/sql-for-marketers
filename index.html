@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>SQL for product and marketing</title>
+<meta name="claude:search" content="A beginner SQL course for product and marketing people. Learners read short plain-English lessons and run real queries in the browser on Tiffo, an invented lunch-delivery app, with checked exercises on segments, audiences, funnels, cohorts, ROI and A/B tests, a practice Metabase walkthrough, lessons on writing and debugging SQL with AI, a cheat sheet and a free-play sandbox. Bright turmeric yellow with a steel tiffin box that builds a query layer by layer. Also: learn SQL, SQL tutorial, analytics course.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Hind:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b0c17);--ink:light-dark(#2b1024,#fbeef5);--soft:light-dark(#6a4d62,#cbb0c2);--line:light-dark(#e6d9e2,#4b2c42);--hero:light-dark(#ffc629,#48183d);--panel:light-dark(#fff3c9,#2c1426);--beet:light-dark(#b3124f,#ff86b0);--onbeet:light-dark(#fff,#2b1024);--ok:light-dark(#12683d,#7be0a6);--code:light-dark(#2b1024,#100610)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Hind,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Hind,sans-serif;line-height:1.1;margin:0 0 .5em;text-wrap:balance}h1{font-size:clamp(34px,5vw,52px);font-weight:800}h2{font-size:clamp(26px,3vw,34px);font-weight:700}h3{font-size:21px;font-weight:700}
+p{margin:0 0 1em;max-width:66ch}a{color:var(--beet)}
+code,pre,textarea{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:15px}p code,li code,td code,label code{background:var(--panel);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+button{font:600 16px/1.2 Hind,sans-serif;min-height:44px;padding:9px 18px;border-radius:10px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button.go,a.go{background:var(--beet);border-color:var(--beet);color:var(--onbeet)}a.go{display:inline-block;text-decoration:none;font-weight:600;padding:11px 22px;border-radius:10px}
+:focus-visible{outline:3px solid var(--beet);outline-offset:2px}
+.w{max-width:1160px;margin:auto}.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.hero{background:var(--hero)}.tint{background:var(--panel)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;font-size:15px;width:100%}th,td{text-align:left;padding:7px 12px;border-bottom:1px solid var(--line);white-space:nowrap}th{font-weight:700}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.two{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:minmax(0,1fr)}@media(min-width:900px){.two{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#top{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px)}#top .w{display:flex;gap:6px 18px;align-items:center}
+#top a{text-decoration:none;color:var(--ink);font-weight:600;padding:9px 0}#top .b{font:800 20px "Baloo 2",sans-serif;margin-right:auto;white-space:nowrap}#top button{padding:8px 14px}
+#menu{position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:2px solid var(--ink);padding:16px max(5vw,16px) 24px;max-height:80vh;overflow:auto}#menu ol{columns:260px;list-style:none;margin:0 auto;padding:0;max-width:1160px}#menu a{display:block;font-weight:500}#menu .d::after{content:" ✓";color:var(--ok);font-weight:700}
+@media(max-width:560px){#top .h{display:none}}
+</style>
+<header id="top"><div class="w"><a class="b" href="#home">SQL lunchbox</a><a class="h" href="#play">Free play</a><a class="h" href="#cheat">Cheat sheet</a><button id="mb" aria-expanded="false" aria-controls="menu">Lessons <span id="pg"></span></button></div><nav id="menu" hidden><ol id="ml"></ol></nav></header>
+
+<style>
+.tif{max-width:440px;margin:0 auto;width:100%}.tif svg{display:block;width:62%;margin:0 auto -8px}
+.tier{display:block;width:100%;border:0;border-radius:12px 12px 20px 20px;margin:0 0 5px;padding:15px 20px 17px;text-align:left;color:#2b1024;background:linear-gradient(90deg,#aeb4bd,#f7f9fb 22%,#dfe3e8 55%,#a4abb5);box-shadow:inset 0 5px 0 #ffffffb0,inset 0 -7px 0 #0000001f}
+.tier b{display:block;font:700 20px/1.2 "Baloo 2",sans-serif}.tier span{font-weight:500;font-size:15px}.tier.on{background:linear-gradient(90deg,#8d0d3e,#c71d5f 30%,#a51049);color:#fff}.tier[data-t="4"]{border-radius:12px 12px 34px 34px}
+.show{background:var(--code);color:#fbeef5;border-radius:18px;padding:clamp(16px,2.4vw,26px)}.show pre{margin:0 0 14px;white-space:pre-wrap;min-height:6.4em}.show table{color:#fbeef5}.show th,.show td{border-color:#5b3551}
+.k{color:#ffcf4d;font-weight:600}.s{color:#ff9dc0}.c{color:#b79fb0}
+.path{list-style:none;margin:0;padding:0}.path li{border-top:1px solid var(--line)}.path .part{border:0;padding:34px 0 4px}.path .part h3{color:var(--beet);font-size:26px;margin:0}.path a{display:grid;grid-template-columns:minmax(0,1fr);gap:0 28px;padding:14px 0;text-decoration:none;color:var(--ink)}.path b{font:700 20px/1.3 "Baloo 2",sans-serif}.path a:hover b{color:var(--beet)}.path span{color:var(--soft)}.path .d b::after{content:" ✓";color:var(--ok)}@media(min-width:760px){.path a{grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:baseline}}
+</style>
+<main id="home">
+<section class="band hero"><div class="w two" style="align-items:center"><div><h1 tabindex="-1">Learn SQL by asking questions about lunch</h1><p style="font-size:19px">You need no coding background. You'll play the growth person at Tiffo, a made-up lunch delivery app, and answer real product and marketing questions: segments, audiences, funnels, cohorts and campaign ROI. Then you'll do it in Metabase, and with AI.</p><p><b>Tap each layer of the tiffin.</b> Every layer builds the question up a little.</p>
+<div class="tif"><svg viewBox="0 0 220 62" aria-hidden="true"><path d="M22 62V34Q22 8 60 8H160Q198 8 198 34V62" fill="none" stroke="#6f7783" stroke-width="9"/><path d="M24 60V34Q24 10 60 10H160" fill="none" stroke="#eef1f4" stroke-width="3"/><rect x="74" y="1" width="72" height="15" rx="7" fill="#b3124f"/><path d="M40 62Q46 44 110 44T180 62Z" fill="#c9ced6"/><path d="M52 58Q62 49 104 48" stroke="#fff" stroke-width="3" fill="none"/></svg>
+<button class="tier" data-t="1"><b>Pick the table</b><span>"Open the users list"</span></button><button class="tier" data-t="2"><b>Keep some rows</b><span>"Only people from Instagram"</span></button><button class="tier" data-t="3"><b>Pile them up and count</b><span>"How many in each city?"</span></button><button class="tier" data-t="4"><b>Sort the piles</b><span>"Biggest first"</span></button></div></div>
+<div class="show"><pre id="hq" aria-live="polite"></pre><div id="hr" class="scroll">Opening the kitchen…</div></div></div></section>
+<section class="band"><div class="w"><h2>What you'll be able to answer</h2><p>Each lesson starts with a real work question. Go in order; every one uses the last.</p><p><a class="go" id="cont" href="#tables">Start the first lesson</a></p><ol class="path" id="path"></ol></div></section>
+</main>
+
+<style>
+.ask{font:700 clamp(21px,2.6vw,28px)/1.3 "Baloo 2",sans-serif;max-width:32ch;margin:0}.who{font-weight:600;margin:0 0 4px}
+.ed{border-radius:14px;overflow:hidden;background:var(--code);color:#fbeef5;margin:0 0 8px}.ta{display:grid}.ta>*{grid-area:1/1;margin:0;padding:16px 18px;font:400 16px/1.6 "JetBrains Mono",ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;border:0;letter-spacing:0;min-height:88px;tab-size:2}.ta .k{font-weight:400}.ta textarea{background:transparent;color:transparent;caret-color:#fff;resize:none;overflow:hidden;width:100%;outline-offset:-4px}.ta textarea::selection{background:#ffffff40}
+.bar{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 14px}.bar button{border-color:#8f6c84;color:#fbeef5;font-size:15px}.bar .go{background:#ffc629;border-color:#ffc629;color:#2b1024}
+.out{margin:0 0 6px}.meta{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;color:var(--soft);font-size:15px}.meta button{border:0;padding:6px 0;text-decoration:underline;color:var(--beet);font-size:15px}
+.tb{max-height:330px;overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--bg)}.tb th{position:sticky;top:0;background:var(--panel)}.nul{color:var(--soft);font-style:italic}
+.bars{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--bg)}.bars div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;margin:5px 0;font-size:15px}.bars i{display:block;height:20px;background:var(--beet);border-radius:0 5px 5px 0}
+.msg{border-radius:10px;padding:12px 16px;background:var(--panel);margin:8px 0;max-width:none}.msg.y{background:var(--ok);color:var(--bg);font-weight:600}
+.tint .msg:not(.y){background:var(--bg)}
+.lines{margin:0;padding:0;list-style:none}.lines li{padding:11px 0;border-top:1px solid var(--line)}.lines pre{margin:0 0 3px;white-space:pre-wrap;font-weight:600;color:var(--beet)}
+.task{padding:clamp(20px,3vw,34px) 0;border-top:2px solid var(--ink)}.task h3{max-width:44ch}
+.opts{display:grid;gap:8px;max-width:680px}.opts button{text-align:left;font-weight:500}.opts .r{background:var(--ok);color:var(--bg);border-color:var(--ok)}.opts .x{text-decoration:line-through;opacity:.7}
+details{margin:0 0 1em}summary{cursor:pointer;font-weight:600;padding:10px 0}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.chips .on{background:var(--ink);color:var(--bg)}
+.nx{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+.mb{border:2px solid var(--ink);border-radius:16px;overflow:hidden;background:var(--bg)}.mb header{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--panel);padding:10px 16px;font-weight:700}.mb .in{padding:18px;min-height:300px}.pulse{animation:p 1.6s infinite}@keyframes p{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--beet) 35%,transparent)}}
+.mb input,.mb select{font:16px Hind;min-height:44px;padding:8px 12px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--ink);max-width:100%}
+.flow{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin:0 0 28px;padding:0;list-style:none}.flow li{background:var(--ink);color:var(--bg);border-radius:12px;padding:16px 18px}.flow b{display:block;font:700 20px "Baloo 2",sans-serif}
+.tl{display:grid;gap:0 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin:0}.tl div{border-top:1px solid var(--line);padding:12px 0}.tl dt{font:700 20px "Baloo 2",sans-serif}.tl dd{margin:0}
+.ch{display:grid;gap:22px 36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}.ch pre{background:var(--code);color:#fbeef5;border-radius:12px;padding:14px;margin:0 0 8px;white-space:pre-wrap}
+</style>
+<main id="view" hidden></main>
+<footer class="band tint"><div class="w"><p style="margin:0">Tiffo, its customers and all its numbers are invented for practice. Your progress is saved in this browser only.</p></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/sql.js@1.13.0/dist/sql-asm.js"></script>
+<script src="lessons.js"></script>
+<script src="more.js"></script>
+<script src="ai-tools.js"></script>
+<script src="app.js"></script>
+</body></html>
